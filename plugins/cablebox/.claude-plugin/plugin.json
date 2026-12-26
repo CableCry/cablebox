@@ -1,0 +1,7 @@
+{
+  "name": "cablebox",
+  "version": "0.1.0",
+  "description": "Six prompts for the jobs Claude Code doesn't already cover, and a list of tools worth suggesting.",
+  "author": { "name": "CableCry", "url": "https://github.com/CableCry" },
+  "license": "MIT"
+}

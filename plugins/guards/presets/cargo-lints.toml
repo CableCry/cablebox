@@ -1,0 +1,7 @@
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+allow_attributes = "deny"

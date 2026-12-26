@@ -1,0 +1,52 @@
+{
+  "description": "Protected files, dangerous commands, project code rules, lint after edit, checks before stop.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Read|Grep|Bash|PowerShell|mcp__.*__ctx_(execute|batch|index)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/lib/claude-hook.mjs",
+              "pre"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/lib/claude-hook.mjs",
+              "post"
+            ],
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/lib/claude-hook.mjs",
+              "stop"
+            ],
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

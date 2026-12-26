@@ -1,0 +1,10 @@
+{
+  "name": "c-baseline",
+  "version": "0.1.0",
+  "description": "Rules for safe C, including STM32, FreeRTOS and CAN.",
+  "author": {
+    "name": "CableCry",
+    "url": "https://github.com/CableCry"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "ui-taste",
+  "version": "0.1.0",
+  "description": "Steers pages away from the generic AI look.",
+  "author": {
+    "name": "CableCry",
+    "url": "https://github.com/CableCry"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+Checks: >-
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  cert-*,
+  performance-*,
+  -bugprone-easily-swappable-parameters,
+  -cert-err33-c
+WarningsAsErrors: 'bugprone-*,clang-analyzer-*'

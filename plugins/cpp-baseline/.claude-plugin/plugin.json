@@ -1,0 +1,10 @@
+{
+  "name": "cpp-baseline",
+  "version": "0.1.0",
+  "description": "Modern C++ rules, build setup and testing.",
+  "author": {
+    "name": "CableCry",
+    "url": "https://github.com/CableCry"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "cablebox-guards",
+  "version": "0.1.0",
+  "description": "Hooks that protect secrets and lockfiles, block destructive commands, and run a project's own checks before Claude stops.",
+  "author": { "name": "CableCry", "url": "https://github.com/CableCry" },
+  "license": "MIT"
+}

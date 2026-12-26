@@ -1,0 +1,389 @@
+{
+  "name": "cablebox",
+  "description": "A reproducible Claude Code setup: prompts, guard hooks and pinned third-party plugins.",
+  "owner": { "name": "CableCry" },
+  "plugins": [
+    {
+      "name": "cablebox",
+      "description": "Six prompts for the jobs Claude Code doesn't already cover, and a list of tools worth suggesting.",
+      "source": "./plugins/cablebox"
+    },
+    {
+      "name": "cablebox-guards",
+      "description": "Hooks that protect secrets and lockfiles, block destructive commands, and run a project's own checks before Claude stops.",
+      "source": "./plugins/guards"
+    },
+    {
+      "name": "ponytail",
+      "description": "Steers toward the least code that works. By Dietrich Gebert.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "sha": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
+      }
+    },
+    {
+      "name": "pstack",
+      "description": "Structured agent workflows. By Lauren Tan.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cursor/plugins.git",
+        "path": "harness/pstack/claude-code",
+        "sha": "c6a1d764ee9eb0308ee099e17c04e566c76128b9"
+      }
+    },
+    {
+      "name": "context-mode",
+      "description": "Keeps long command output out of the conversation and lets Claude search it. By Mert Koseoglu. Elastic License 2.0.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mksglu/context-mode.git",
+        "path": "plugins/claude-code",
+        "sha": "15ae6ff672e394b8cb57f59658c38f2b6f243193"
+      }
+    },
+    {
+      "name": "pstack-picks",
+      "description": "Seven pstack skills that work without the rest: how, why, blast-radius, tdd, unslop, create-verification-skill and maintain-verification-skill. By Lauren Tan.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cursor/plugins.git",
+        "path": "harness/pstack",
+        "sha": "c6a1d764ee9eb0308ee099e17c04e566c76128b9"
+      },
+      "strict": false,
+      "skills": [
+        "./claude-code/skills/how",
+        "./claude-code/skills/why",
+        "./claude-code/skills/blast-radius",
+        "./claude-code/skills/tdd",
+        "./claude-code/skills/unslop",
+        "./claude-code/skills/create-verification-skill",
+        "./claude-code/skills/maintain-verification-skill"
+      ]
+    },
+    {
+      "name": "c-baseline",
+      "description": "Rules for safe C, including STM32, FreeRTOS and CAN.",
+      "source": "./plugins/c-baseline"
+    },
+    {
+      "name": "cpp-baseline",
+      "description": "Modern C++ rules, build setup and testing.",
+      "source": "./plugins/cpp-baseline"
+    },
+    {
+      "name": "ui-taste",
+      "description": "Steers pages away from the generic AI look.",
+      "source": "./plugins/ui-taste"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "description": "Reproduces a hard bug before guessing at the cause. By Matt Pocock.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/engineering",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      },
+      "strict": false,
+      "skills": [
+        "./diagnosing-bugs"
+      ]
+    },
+    {
+      "name": "handoff",
+      "description": "Writes a short summary so a fresh session can take over a long one. By Matt Pocock.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/productivity",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      },
+      "strict": false,
+      "skills": [
+        "./handoff"
+      ]
+    },
+    {
+      "name": "web-design-guidelines",
+      "description": "Checks interface code against Vercel's design and accessibility rules. By Vercel.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "path": "skills",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+      },
+      "strict": false,
+      "skills": [
+        "./web-design-guidelines"
+      ]
+    },
+    {
+      "name": "react-best-practices",
+      "description": "Performance rules for React and Next.js. By Vercel.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "path": "skills",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+      },
+      "strict": false,
+      "skills": [
+        "./react-best-practices"
+      ]
+    },
+    {
+      "name": "postgres-best-practices",
+      "description": "Guides Postgres tables, queries and indexes. By Supabase.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/supabase/agent-skills.git",
+        "path": "skills",
+        "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+      },
+      "strict": false,
+      "skills": [
+        "./supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "name": "unslop",
+      "description": "Redesigns an existing page that looks AI-made. By Damir Sokolovsky, CC BY 4.0.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/heydamir/unslop.git",
+        "sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd"
+      }
+    },
+    {
+      "name": "vue-best-practices",
+      "description": "Vue 3 patterns, plus testing with Vitest. By the vuejs-ai group.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vuejs-ai/skills.git",
+        "path": "skills",
+        "sha": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78"
+      },
+      "strict": false,
+      "skills": [
+        "./vue-best-practices",
+        "./vue-testing-best-practices"
+      ]
+    },
+    {
+      "name": "svelte-best-practices",
+      "description": "Modern Svelte 5 patterns. By the Svelte team.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sveltejs/ai-tools.git",
+        "path": "plugins/claude/svelte/skills",
+        "sha": "32e081d9b0e5f444bbdfda1cdad6a67a57275692"
+      },
+      "strict": false,
+      "skills": [
+        "./svelte-core-bestpractices"
+      ]
+    },
+    {
+      "name": "accessibility-audit",
+      "description": "Audits a page against WCAG 2.2 AA and fixes what it finds. By Addy Osmani.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/agent-skills.git",
+        "path": "skills",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      },
+      "strict": false,
+      "skills": [
+        "./accessibility-engineering"
+      ]
+    },
+    {
+      "name": "api-design",
+      "description": "REST endpoints, error responses, pagination and webhooks. By Saizul Amin.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/saizul/api-design-skills.git",
+        "path": "skills",
+        "sha": "0adba59884fa7b0615fbb35503afdd0317a29955"
+      },
+      "strict": false,
+      "skills": [
+        "./rest-api-design",
+        "./error-responses",
+        "./pagination-filtering",
+        "./webhook-design"
+      ]
+    },
+    {
+      "name": "fastapi",
+      "description": "How to write and upgrade FastAPI apps. By the FastAPI project.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/fastapi/fastapi.git",
+        "path": "fastapi/.agents/skills",
+        "sha": "a2041abbd9a840b67d3e0567852ac548303bbdde"
+      },
+      "strict": false,
+      "skills": [
+        "./fastapi"
+      ]
+    },
+    {
+      "name": "redis-basics",
+      "description": "Redis data types, keys, connections and security. By Redis.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/redis/agent-skills.git",
+        "path": "skills",
+        "sha": "74708dab4b3f81a9845803c3f642a4f7d443af69"
+      },
+      "strict": false,
+      "skills": [
+        "./redis-core",
+        "./redis-connections",
+        "./redis-security"
+      ]
+    },
+    {
+      "name": "docker",
+      "description": "Dockerfiles and Compose. By Docker.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/docker/skills.git",
+        "path": "skills",
+        "sha": "80c327c9d2303393b0604aa04a61bfe84bb0e739"
+      },
+      "strict": false,
+      "skills": [
+        "./docker-project-foundations",
+        "./docker-build-strategies",
+        "./docker-compose-patterns"
+      ]
+    },
+    {
+      "name": "terraform-style",
+      "description": "HashiCorp's Terraform style guide, and splitting configurations into modules. By HashiCorp. MPL 2.0.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/hashicorp/agent-skills.git",
+        "path": "plugins/terraform/skills",
+        "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f"
+      },
+      "strict": false,
+      "skills": [
+        "./terraform-style-guide",
+        "./refactor-module"
+      ]
+    },
+    {
+      "name": "modern-go",
+      "description": "Uses Go features that match the project's Go version. By JetBrains.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/JetBrains/go-modern-guidelines.git",
+        "path": "plugin/skills",
+        "sha": "155dc7ca10da5e1f6c841503086957b1b37f5815"
+      },
+      "strict": false,
+      "skills": [
+        "./use-modern-go"
+      ]
+    },
+    {
+      "name": "swiftui-pro",
+      "description": "Reviews SwiftUI code for current APIs, accessibility and speed. By Paul Hudson.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/twostraws/SwiftUI-Agent-Skill.git",
+        "sha": "f2920b63995263f57b3e198674e89a602efba6d2"
+      }
+    },
+    {
+      "name": "property-based-testing",
+      "description": "Writes tests that check a rule against many generated inputs. By Trail of Bits. CC BY-SA 4.0.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/property-based-testing/skills",
+        "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+      },
+      "strict": false,
+      "skills": [
+        "./property-based-testing"
+      ]
+    },
+    {
+      "name": "code-security-review",
+      "description": "Reviews code and GitHub Actions workflows for exploitable holes. By Sentry.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/getsentry/skills.git",
+        "path": "skills",
+        "sha": "6bc9c0e69772c3511c424a063e78f396566927dd"
+      },
+      "strict": false,
+      "skills": [
+        "./security-review",
+        "./gha-security-review"
+      ]
+    },
+    {
+      "name": "skill-scanner",
+      "description": "Checks a skill for hidden instructions and unsafe scripts before you install it. By Sentry.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/getsentry/skills.git",
+        "path": "skills",
+        "sha": "6bc9c0e69772c3511c424a063e78f396566927dd"
+      },
+      "strict": false,
+      "skills": [
+        "./skill-scanner"
+      ]
+    },
+    {
+      "name": "dependency-audit",
+      "description": "Checks dependencies for known holes and abandoned projects. By Trail of Bits. CC BY-SA 4.0.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/supply-chain-risk-auditor/skills",
+        "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+      },
+      "strict": false,
+      "skills": [
+        "./supply-chain-risk-auditor"
+      ]
+    },
+    {
+      "name": "technical-writer",
+      "description": "Plans, writes and cuts technical documents. By TheDivic.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/TheDivic/technical-writer.git",
+        "path": "skills",
+        "sha": "e0578a637c3cdf016ab8402ae5527d89cf553699"
+      },
+      "strict": false,
+      "skills": [
+        "./technical-writer"
+      ]
+    },
+    {
+      "name": "changelog-keeper",
+      "description": "Writes and checks CHANGELOG.md, and suggests the next version. By Saizul Amin.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/saizul/technical-docs-skills.git",
+        "path": "skills",
+        "sha": "c6f65244e19c834e110d6489a435198dde419235"
+      },
+      "strict": false,
+      "skills": [
+        "./changelog-keeper"
+      ]
+    }
+  ]
+}
